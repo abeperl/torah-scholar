@@ -1,0 +1,113 @@
+#!/usr/bin/env bash
+#
+# Torah Scholar CLI - Search and explore Jewish texts
+# Powered by Sefaria API
+#
+
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SEFARIA="$SCRIPT_DIR/sefaria.py"
+
+usage() {
+    cat << 'EOF'
+Torah Scholar - Jewish Text Research Tool
+
+USAGE:
+    torah <command> [arguments]
+
+COMMANDS:
+    search <query>       Search across all texts (Tanach, Talmud, Midrash, etc.)
+    verse <ref>          Get a specific verse/passage with translations
+    links <ref>          Find commentaries and cross-references
+    related <ref>        Get related texts and topics
+    parsha               Show this week's Torah portion
+    today                Show today's learning schedule (Daf Yomi, etc.)
+    dvar [ref|theme]     Generate dvar Torah with sources
+    help                 Show this help message
+
+EXAMPLES:
+    torah search "love your neighbor"
+    torah verse "Genesis 1:1"
+    torah verse "Berakhot 2a"
+    torah links "Exodus 20:1"
+    torah related "Deuteronomy 6:4"
+    torah parsha
+    torah dvar                       # This week's parsha
+    torah dvar ref "Genesis 12:1"    # Specific verse
+    torah dvar theme "leadership"    # Theme-based
+
+REFERENCE FORMAT:
+    - Tanach: "Genesis 1:1", "Psalms 23", "Isaiah 40:1-5"
+    - Talmud: "Berakhot 2a", "Shabbat 31a"
+    - Mishnah: "Mishnah Avot 1:1"
+    - Midrash: "Midrash Rabbah Genesis 1"
+
+EOF
+}
+
+case "${1:-help}" in
+    search)
+        shift
+        if [[ -z "$*" ]]; then
+            echo "Error: Please provide a search query"
+            echo "Usage: torah search <query>"
+            exit 1
+        fi
+        python3 "$SEFARIA" search "$@"
+        ;;
+    
+    verse|text|get)
+        shift
+        if [[ -z "$*" ]]; then
+            echo "Error: Please provide a reference"
+            echo "Usage: torah verse <ref>"
+            echo "Example: torah verse \"Genesis 1:1\""
+            exit 1
+        fi
+        python3 "$SEFARIA" text "$@"
+        ;;
+    
+    links|commentaries)
+        shift
+        if [[ -z "$*" ]]; then
+            echo "Error: Please provide a reference"
+            echo "Usage: torah links <ref>"
+            exit 1
+        fi
+        python3 "$SEFARIA" links "$@"
+        ;;
+    
+    related)
+        shift
+        if [[ -z "$*" ]]; then
+            echo "Error: Please provide a reference"
+            echo "Usage: torah related <ref>"
+            exit 1
+        fi
+        python3 "$SEFARIA" related "$@"
+        ;;
+    
+    parsha|parasha|parashat)
+        python3 "$SEFARIA" parsha
+        ;;
+    
+    today|calendar|calendars)
+        python3 "$SEFARIA" calendars
+        ;;
+    
+    dvar|divrei)
+        shift
+        python3 "$SCRIPT_DIR/dvar.py" "$@"
+        ;;
+    
+    help|-h|--help)
+        usage
+        ;;
+    
+    *)
+        echo "Unknown command: $1"
+        echo "Run 'torah help' for usage"
+        exit 1
+        ;;
+esac
