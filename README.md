@@ -3,8 +3,9 @@
 **Search and explore Jewish texts with AI agents** — powered by the Sefaria API.
 
 [![ClawHub](https://img.shields.io/badge/ClawHub-torah--scholar-blue)](https://clawhub.com)
-[![Powered by Sefaria](https://img.shields.io/badge/Powered%20by-Sefaria-green)](https://www.sefaria.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+<a href="https://www.sefaria.org"><img src="assets/powered-by-sefaria-dark.png" alt="Powered by Sefaria" width="200"></a>
 
 ## Overview
 
