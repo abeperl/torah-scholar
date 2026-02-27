@@ -4,6 +4,7 @@
 
 [![ClawHub](https://img.shields.io/badge/ClawHub-torah--scholar-blue)](https://clawhub.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Pro](https://img.shields.io/badge/Pro-$19-green)](https://heimishtech.lemonsqueezy.com/buy/1350890)
 
 <a href="https://www.sefaria.org"><img src="assets/powered-by-sefaria-dark.png" alt="Powered by Sefaria" width="200"></a>
 
@@ -118,6 +119,32 @@ links = get_links("Exodus 20:1")
 - **Research** — Cross-reference and explore connections
 - **Education** — Build Torah learning tools
 - **Content Creation** — Source-backed Jewish content
+
+## Free vs Pro
+
+| Feature | Free | Pro ($19) |
+|---------|------|-----------|
+| Search all texts | ✅ Unlimited | ✅ Unlimited |
+| Verse lookup | ✅ Unlimited | ✅ Unlimited |
+| Commentaries | ✅ Unlimited | ✅ Unlimited |
+| Dvar Torah generator | 3 uses | ✅ Unlimited |
+| Cross-reference analysis | — | ✅ |
+| Priority support | — | ✅ |
+
+### Upgrade to Pro
+
+```bash
+# 1. Purchase license
+# 👉 https://heimishtech.lemonsqueezy.com/buy/1350890
+
+# 2. Activate your key
+torah license activate YOUR_LICENSE_KEY
+
+# 3. Check status
+torah license status
+```
+
+**[Get Torah Scholar Pro →](https://heimishtech.lemonsqueezy.com/buy/1350890)**
 
 ## Requirements
 
